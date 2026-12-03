@@ -30,13 +30,7 @@ vector<int>toposort(unordered_map<int,vector<int>>&adj,vector<int>&v)
         vector<int>itemin(n,0);
         unordered_map<int,vector<int>>groupitem;
         vector<int>groupin(m,0);
-        for(int i=0; i<n; i++) item[i]=vector<int>();
-        for(int i=0; i<m; i++) groupitem[i]=vector<int>();
-
-            
-
-        
-
+       
         for(int i=0; i<n; i++)
         {
             for(auto u:beforeItems[i])
