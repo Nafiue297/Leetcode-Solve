@@ -1,61 +1,27 @@
 class Solution {
 public:
-    int n;
-
-    bool possible(int mid, string s)
-    {
-        int cnt = 0;
-
-        for(int i = 0; i < n; i++)
-        {
-            if(s[i] == 'H')
-            {
-                // Already served by a bucket on the left
-                if(i > 0 && s[i-1] == 'B')
-                    continue;
-
-                // Prefer placing a bucket on the right
-                if(i < n-1 && s[i+1] == '.')
-                {
-                    s[i+1] = 'B';
-                    cnt++;
-                }
-                // Otherwise place it on the left
-                else if(i > 0 && s[i-1] == '.')
-                {
-                    s[i-1] = 'B';
-                    cnt++;
-                }
-                else
-                    return false;
-
-                if(cnt > mid)
-                    return false;
-            }
-        }
-
-        return true;
-    }
-
     int minimumBuckets(string hamsters) {
-        n = hamsters.size();
-
-        int ans = -1;
-        int low = 0, high = n;
-
-        while(low <= high)
+        int n=hamsters.size();
+        int cnt=0;
+        int i=0;
+        while(i<n)
         {
-            int mid = low + (high-low)/2;
+            if(hamsters[i]=='H'){
 
-            if(possible(mid, hamsters))
+            
+            if(i+1<n and hamsters[i+1]=='.')
             {
-                ans = mid;
-                high = mid-1;
-            }
-            else
-                low = mid+1;
-        }
+                  cnt++;
+                  i+=3;
+            }else if(i-1>=0 and hamsters[i-1]=='.')
+            {
+                cnt++;
+                i++;
+            }else return -1;
 
-        return ans;
+         }
+         else i++;
+        }
+        return cnt;
     }
 };
